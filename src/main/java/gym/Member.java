@@ -4,6 +4,15 @@
  */
 package gym;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author ovy79
@@ -15,6 +24,22 @@ public class Member extends javax.swing.JFrame {
      */
     public Member() {
         initComponents();
+        Connect();
+    }
+    
+    Connection con;
+    PreparedStatement pst;
+    DefaultTableModel df;
+    
+    public void Connect(){
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            con = DriverManager.getConnection("jdbc:mysql://localhost:3306/gymmanagement", "root", "");
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(login.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (SQLException ex) {
+            Logger.getLogger(login.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 
     /**
@@ -46,7 +71,7 @@ public class Member extends javax.swing.JFrame {
         subscriptionMember = new javax.swing.JComboBox<>();
         amountMember = new javax.swing.JTextField();
         startdateMember = new com.toedter.calendar.JDateChooser();
-        trainerMember = new javax.swing.JTextField();
+        trainerMember = new javax.swing.JComboBox<>();
         jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -122,9 +147,9 @@ public class Member extends javax.swing.JFrame {
             }
         });
 
-        sexMember.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        sexMember.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Masculin", "Feminin" }));
 
-        subscriptionMember.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        subscriptionMember.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "lunar", "3 luni", "6 luni", "1 an" }));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -159,9 +184,10 @@ public class Member extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(startdateMember, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(98, 98, 98))
-                    .addComponent(trainerMember)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(subscriptionMember, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(subscriptionMember, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(trainerMember, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -214,12 +240,17 @@ public class Member extends javax.swing.JFrame {
 
         jPanel2Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {jLabel10, jLabel11, jLabel2, jLabel3, jLabel4, jLabel5, jLabel6, jLabel7, jLabel8, jLabel9});
 
-        jPanel2Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {addressMember, amountMember, dobMember, firstnameMember, lastnameMember, mobileMember, sexMember, startdateMember, subscriptionMember, trainerMember});
+        jPanel2Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {addressMember, amountMember, dobMember, firstnameMember, lastnameMember, mobileMember, sexMember, startdateMember, subscriptionMember});
 
         jButton1.setBackground(new java.awt.Color(0, 0, 204));
         jButton1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Adauga");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -255,6 +286,26 @@ public class Member extends javax.swing.JFrame {
     private void mobileMemberActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mobileMemberActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_mobileMemberActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        String firstName = firstnameMember.getText();
+        String lastName = lastnameMember.getText();
+        
+        SimpleDateFormat df = new SimpleDateFormat("YYYY-MM-dd");
+        String dob = df.format(dobMember.getDate());
+        
+        String mobile = mobileMember.getText();
+        String gender = sexMember.getSelectedItem().toString();
+        String address = addressMember.getText();
+        String subscription = subscriptionMember.getSelectedItem().toString();
+        String amount = amountMember.getText();
+        
+//        SimpleDateFormat df = new SimpleDateFormat("YYYY-MM-dd");
+        String startDate  = df.format(startdateMember.getDate());
+        
+        String trainer = trainerMember.getSelectedItem().toString();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -315,6 +366,6 @@ public class Member extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> sexMember;
     private com.toedter.calendar.JDateChooser startdateMember;
     private javax.swing.JComboBox<String> subscriptionMember;
-    private javax.swing.JTextField trainerMember;
+    private javax.swing.JComboBox<String> trainerMember;
     // End of variables declaration//GEN-END:variables
 }
